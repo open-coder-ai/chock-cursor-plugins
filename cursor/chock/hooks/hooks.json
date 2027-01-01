@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"${CURSOR_PLUGIN_ROOT}/scripts/launch.sh\" \"${CURSOR_PLUGIN_ROOT}/scripts/chock_bundle.py\" --bundle chock --members \"${CURSOR_PLUGIN_ROOT}/scripts/cursor.py\" --multi \"${CURSOR_PLUGIN_ROOT}/scripts/chock_index/preToolUse-b6c825df.json\" --index-sha256 37ce0d3af582addaec87cc74ce4a58b9dae7fb847ee62be723be06a345880aa1 --root \"${CURSOR_PLUGIN_ROOT}\" --stop-check",
+        "timeout": 45,
+        "failClosed": true
+      }
+    ],
+    "stop": [
+      {
+        "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"${CURSOR_PLUGIN_ROOT}/scripts/launch.sh\" \"${CURSOR_PLUGIN_ROOT}/scripts/chock_bundle.py\" --bundle chock --members \"${CURSOR_PLUGIN_ROOT}/scripts/cursor.py\" --multi \"${CURSOR_PLUGIN_ROOT}/scripts/chock_index/stop-52dcbfb8.json\" --index-sha256 4770d97580a6506561e4b57ac762a727044bd9ed08cea7cc747a5f0bc5ba8a91 --root \"${CURSOR_PLUGIN_ROOT}\"",
+        "timeout": 45
+      },
+      {
+        "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"${CURSOR_PLUGIN_ROOT}/scripts/launch.sh\" \"${CURSOR_PLUGIN_ROOT}/scripts/chock_bundle.py\" --verify \"${CURSOR_PLUGIN_ROOT}/scripts/cursor.py\" --gate \"${CURSOR_PLUGIN_ROOT}/scripts/chock-guardrails-protect/gate.json\" --stop",
+        "timeout": 45
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"${CURSOR_PLUGIN_ROOT}/scripts/launch.sh\" \"${CURSOR_PLUGIN_ROOT}/scripts/chock_bundle.py\" --bundle chock --members \"${CURSOR_PLUGIN_ROOT}/scripts/cursor.py\" --multi \"${CURSOR_PLUGIN_ROOT}/scripts/chock_index/beforeShellExecution-b6c825df.json\" --index-sha256 6ef2f16ad3264e8bb6c49158a851767d943077e932d45f15eec666618da27266 --root \"${CURSOR_PLUGIN_ROOT}\"",
+        "timeout": 45,
+        "failClosed": true
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": "git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"${CURSOR_PLUGIN_ROOT}/scripts/launch.sh\" \"${CURSOR_PLUGIN_ROOT}/scripts/chock_bundle.py\" --session-start \"${CURSOR_PLUGIN_ROOT}/scripts/cursor.py\""
+      }
+    ]
+  }
+}
