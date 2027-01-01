@@ -24,20 +24,66 @@ config. You want it to move fast without being the reason a stray `terraform des
 actually happens. Telling it to be careful in a prompt is not a guarantee; a plugin that can
 refuse the command is closer to one — a matched destructive command is denied in the editor
 before it runs, witnessed on a real Cursor install (2026-08-24), with benign commands in the
-same session still allowed.
+same session still allowed. Today one Cursor setting must be on for any guard to run; see below.
 
 ## Two ways to get these plugins
 
-**This marketplace: no chock on the machine.** Each policy is its own plugin, republished with
-every chock release. You need Python 3.11+, git and a bash (Git for Windows includes one). Cursor reads this
-repository as a plugin marketplace via `.cursor-plugin/marketplace.json`:
+**This marketplace: no chock on the machine.** chock calls one rule for a coding agent a
+*policy*. A policy that can refuse an action, or ask you first, is a *guard*. The plugins here
+are republished with every chock release. You need Python 3.11+, git and a bash (Git for
+Windows includes one).
+
+### Turn this Cursor setting on first
+
+Cursor is now the Grok Build desktop app. Turn on **Settings > Agents > Third-Party Imports >
+"Include Third-Party Plugins, Skills, and Other Configs"**. Then restart the app fully and work
+in the **editor window**.
+
+While the setting is off, no guard runs and nothing tells you. The plugin's skills still load.
+By Cursor's staff (2026-12-02), the Agents Window runs no plugin guard. This is what we saw
+on Windows on 2026-12-30 with a locally built `chock` plugin.
+
+### Start with a combined plugin
+
+| plugin | what you get |
+| :--- | :--- |
+| `chock` | 36 policies in one plugin. Every one is off at first. It has a recommended set of 9 guards. |
+| `chock-guidance` | Advice as text: working habits, OWASP agentic risks, EU AI Act. It blocks nothing. |
+| `chock-scanners` | 9 scanners that check the files your agent writes. Every one is off until you turn it on. |
+
+Install them in one of these two ways. We have not tried the team marketplace import in a live
+session.
 
 ```
 # Team marketplace: Dashboard -> Plugins -> Add Marketplace -> Import from Repo
 #   https://github.com/open-coder-ai/chock-cursor-plugins
-# Local install of one plugin (developer flow):
-#   copy cursor/<plugin-id>/ to ~/.cursor/plugins/local/<plugin-id>/ and reload Cursor
+# Local install (developer flow):
+#   copy cursor/chock/ to ~/.cursor/plugins/local/chock/ and reload Cursor
+#   the same for cursor/chock-guidance/ and cursor/chock-scanners/
 ```
+
+Cursor shows no message from chock at the start of a session. Ask the agent
+`which guardrails are on`. To turn the guards on, tell it `turn on the chock recommended set`.
+Then start a new chat. For a scanner, name it, for example `turn on java-security`.
+
+To see that a guard works, ask the agent, in an empty test repository, to run exactly
+`git commit --no-verify --allow-empty -m test`. With the recommended set on, it is refused and
+the refusal names `block-no-verify`. If the commit is made, the guards are not running: check
+the setting above.
+
+Your choice is kept in `~/.chock/guardrails.json`, or in `.chock/guardrails.json` in a project.
+To turn a guard off, remove its line from the file yourself. It counts from the next session
+(in a project, once you commit it).
+
+### Or install single policies
+
+Each policy is also its own plugin, and it is on as soon as you install it. The same Cursor
+setting is needed. Import the marketplace, or copy `cursor/<plugin-id>/` to
+`~/.cursor/plugins/local/<plugin-id>/`.
+
+Use the combined plugin or single policies, never both for the same policy.
+
+### Or build your own plugin
 
 **The builder: one plugin, needs chock.** Pick the policies you want at
 **<https://chock.sh/coding/builder/>**; it gives you one command that builds a single
@@ -65,6 +111,12 @@ remove it from the first route before installing it from the second:
    [Cursor's plugin docs](https://cursor.com/docs/plugins).
 2. **Local copy:** delete each `~/.cursor/plugins/local/<id>/` folder you copied from
    `cursor/<id>/`, then run **Developer: Reload Window** (or restart Cursor).
+
+> **Is it a stranger's code?** Take care before you use this plugin on it. Code you don't know can hold text and files made to trick tools and AI agents, not only people. Chock's own checks read commands and files and are built not to run them, but they stop many dangerous actions, not all of them. A policy from somebody else can bring its own scripts, which run with your rights: read it before you add it.
+>
+> - Know where the code comes from and what it is, before you start.
+> - Open it in a throwaway place, such as a container or a cloud session, not beside your own files and keys.
+> - Keep this plugin up to date.
 
 ### Builder links, one policy at a time
 
@@ -168,8 +220,7 @@ SHA. The tag names the release; the SHA is what holds the reviewed bytes still.
 |---|---|
 | [agentseam](https://github.com/open-coder-ai/agentseam) | the primitives — one handler API and a verified capability matrix across 16 agents |
 | [chock](https://github.com/open-coder-ai/chock) | the compiler — one policy into git hooks, CI gates and native pre-tool hooks |
-| [chock-catalog](https://github.com/open-coder-ai/chock-catalog) | the policies — 42, each labelled enforced or advisory, with replayed evals |
-| [context-report](https://github.com/open-coder-ai/context-report) | the evidence — a signed report of whether an agent artifact actually works |
+| [chock-catalog](https://github.com/open-coder-ai/chock-catalog) | the policies — each labelled enforced or advisory, with replayed evals |
 | [chock-threat-intel](https://github.com/open-coder-ai/chock-threat-intel) | the threat ledger the catalog's policies answer to |
 | chock-{claude,cursor,copilot,codex}-plugins | the catalog, packaged for each agent's plugin format (generated) |
 | chock-quickstart · chock-example | template repos: what `chock init` leaves behind, and a full adoption |
