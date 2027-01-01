@@ -35,7 +35,7 @@ Windows includes one).
 
 ### Turn this Cursor setting on first
 
-Cursor is now the Grok Build desktop app. Turn on **Settings > Agents > Third-Party Imports >
+Cursor is now called Grok Build; this page says Cursor. Turn on **Settings > Agents > Third-Party Imports >
 "Include Third-Party Plugins, Skills, and Other Configs"**. Then restart the app fully and work
 in the **editor window**.
 
@@ -57,14 +57,15 @@ session.
 ```
 # Team marketplace: Dashboard -> Plugins -> Add Marketplace -> Import from Repo
 #   https://github.com/open-coder-ai/chock-cursor-plugins
-# Local install (developer flow):
-#   copy cursor/chock/ to ~/.cursor/plugins/local/chock/ and reload Cursor
+# Local install (developer flow). First get this repository:
+#   git clone https://github.com/open-coder-ai/chock-cursor-plugins
+#   then copy its folder cursor/chock/ to ~/.cursor/plugins/local/chock/ and reload Cursor
 #   the same for cursor/chock-guidance/ and cursor/chock-scanners/
 ```
 
 Cursor shows no message from chock at the start of a session. Ask the agent
 `which guardrails are on`. To turn the guards on, tell it `turn on the chock recommended set`.
-Then start a new chat. For a scanner, name it, for example `turn on java-security`.
+They count at once. For a scanner, name it, for example `turn on java-security`.
 
 To see that a guard works, ask the agent, in an empty test repository, to run exactly
 `git commit --no-verify --allow-empty -m test`. With the recommended set on, it is refused and
@@ -72,16 +73,15 @@ the refusal names `block-no-verify`. If the commit is made, the guards are not r
 the setting above.
 
 Your choice is kept in `~/.chock/guardrails.json`, or in `.chock/guardrails.json` in a project.
-To turn a guard off, remove its line from the file yourself. It counts from the next session
-(in a project, once you commit it).
+To turn a guard off, change its `on` to `off` in that file yourself. If the other file (yours
+or the project's) says `on`, it stays on, so change it there too. It counts from the next
+session (in a project, once you commit it).
 
 ### Or install single policies
 
 Each policy is also its own plugin, and it is on as soon as you install it. The same Cursor
 setting is needed. Import the marketplace, or copy `cursor/<plugin-id>/` to
 `~/.cursor/plugins/local/<plugin-id>/`.
-
-Use the combined plugin or single policies, never both for the same policy.
 
 ### Or build your own plugin
 
@@ -100,9 +100,15 @@ chock install --selection <code> --client cursor --apply
 for a local plugin, so the output tells you to run **Developer: Reload Window**; then check the
 plugin under **Customize**.
 
-**Use one route for a given policy, never both.** Every copy of a plugin runs its own hook, so
-a policy installed from both places runs twice. To switch a policy from one route to the other,
-remove it from the first route before installing it from the second:
+**Use one route for a given policy, never both:** a combined plugin, a single policy, or the
+builder's plugin. Every copy of a plugin runs its own hook, so a policy installed twice runs
+twice. Remove the one before you install the other.
+
+From the builder back to this marketplace: delete the folder
+`~/.cursor/plugins/local/chock-guardrails/`, then run **Developer: Reload Window** (or restart
+Cursor).
+
+From this marketplace to the builder:
 
 1. **Team marketplace import:** in Cursor, open **Dashboard -> Plugins & MCPs**, find this
    repository under **Team Marketplaces** and remove it (an admin action on Enterprise). Then
